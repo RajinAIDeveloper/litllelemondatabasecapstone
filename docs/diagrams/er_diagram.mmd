@@ -1,0 +1,44 @@
+erDiagram
+    CUSTOMERS ||--o{ ORDERS : places
+    MENUS ||--o{ ORDERS : included_in
+    CUSTOMERS ||--o{ BOOKINGS : makes
+
+    CUSTOMERS {
+        varchar CustomerID PK
+        varchar CustomerName
+        varchar City
+        varchar Country
+        varchar PostalCode
+        varchar CountryCode
+    }
+
+    MENUS {
+        int MenuID PK
+        varchar CourseName
+        varchar CuisineName
+        varchar StarterName
+        varchar DessertName
+        varchar Drink
+        varchar Sides
+    }
+
+    ORDERS {
+        varchar OrderID PK
+        date OrderDate
+        date DeliveryDate
+        varchar CustomerID FK
+        int MenuID FK
+        decimal Cost
+        decimal Sales
+        int Quantity
+        decimal Discount
+        decimal DeliveryCost
+    }
+
+    BOOKINGS {
+        int BookingID PK
+        varchar CustomerID FK
+        int TableNo
+        date BookingDate
+        enum BookingStatus
+    }
